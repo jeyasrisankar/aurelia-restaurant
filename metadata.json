@@ -1,0 +1,6 @@
+{
+  "name": "AURELIA — Fine Dining",
+  "description": "An artful contemporary haute cuisine dining experience in Chennai celebrating seasonal provenance, architectural calm, and curated evening reservations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

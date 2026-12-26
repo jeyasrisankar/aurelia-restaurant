@@ -1,0 +1,542 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURELIA — An Artful Dining Experience</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="62e745528aeae29a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'charcoal-black': '#101010',
+        'on-charcoal-black': '#F5F0E8',
+        'surface-elevated': '#1C1B1B',
+        'on-surface-elevated': '#F5F0E8',
+        'muted-dark-grey': '#292929',
+        'on-muted-dark-grey': '#F5F0E8',
+        'warm-ivory': '#F5F0E8',
+        'on-warm-ivory': '#101010',
+        'champagne-gold': '#C6A66B',
+        'on-champagne-gold': '#101010',
+        'champagne-gold-hover': '#AA8C54',
+        'on-surface-muted': '#B4AA9B',
+        'outline': '#998F81',
+        'outline-subtle': '#362F25',
+        'error': '#DE3730',
+        'on-error': '#070707',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section': '96px',
+        'section-mobile': '64px',
+        'page-margin': '64px',
+        'page-margin-mobile': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bodoni Moda"', 'sans-serif'],
+        'headline': ['"Bodoni Moda"', 'sans-serif'],
+        'title': ['"Bodoni Moda"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['32px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '2.4px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '14px', letterSpacing: '2.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '350ms',
+        'image-zoom': '500ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'image-zoom': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'image-zoom': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..500;1,6..96,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-charcoal-black text-on-charcoal-black font-body antialiased selection:bg-champagne-gold selection:text-on-champagne-gold">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Transparent Navigation over Hero -->
+    <header class="absolute top-0 inset-x-0 z-30 bg-gradient-to-b from-charcoal-black/90 via-charcoal-black/50 to-transparent">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-xl flex items-center justify-between gap-gutter-xl">
+        <a href="#home" class="flex flex-col group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold rounded-sm">
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm tracking-widest text-warm-ivory uppercase">AURELIA</span>
+          <span data-design-text-token="label-md" class="font-body text-label-md text-champagne-gold uppercase">An Artful Dining Experience</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="flex items-center gap-gutter-2xl">
+          <ul class="flex items-center gap-gutter-xl">
+            <li><a href="#home" data-design-text-token="label-lg" class="font-body text-label-lg uppercase text-warm-ivory hover:text-champagne-gold transition-colors duration-state-change ease-state-change">Home</a></li>
+            <li><a href="#our-story" data-design-text-token="label-lg" class="font-body text-label-lg uppercase text-warm-ivory hover:text-champagne-gold transition-colors duration-state-change ease-state-change">Our Story</a></li>
+            <li><a href="#menu" data-design-text-token="label-lg" class="font-body text-label-lg uppercase text-warm-ivory hover:text-champagne-gold transition-colors duration-state-change ease-state-change">Menu</a></li>
+            <li><a href="#gallery" data-design-text-token="label-lg" class="font-body text-label-lg uppercase text-warm-ivory hover:text-champagne-gold transition-colors duration-state-change ease-state-change">Gallery</a></li>
+            <li><a href="#contact" data-design-text-token="label-lg" class="font-body text-label-lg uppercase text-warm-ivory hover:text-champagne-gold transition-colors duration-state-change ease-state-change">Contact</a></li>
+          </ul>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openReservationModal()" class="inline-flex items-center justify-center px-gutter-lg py-gutter-md bg-champagne-gold text-on-champagne-gold hover:bg-champagne-gold-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold rounded-sm uppercase font-body text-label-lg transition-colors duration-state-change ease-state-change shrink-0">
+            <span data-design-text-token="label-lg">RESERVE A TABLE</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 1. Hero Section -->
+      <section id="home" class="relative min-h-screen flex items-center bg-charcoal-black overflow-hidden">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAKeAhZLN5jxFPFZNCxyEql1n2l6lNHNw4t11H4b_zh7-bC_OzLe5hjFs9sRJo-TraHOf5AwJSZhd42hQXXdmQzCTG8wiFP7rKIJO9d3Wr6L3LW7ompa08zpyqNV5X9rmCgXeLNj6JXDI50hpNx5Q1WMyYCHwelSjr_ENo0qoCNrO5jqczS5_eqFVNxorovNzNa7XwE-h18YyOxQ2_aFlZYYo-LfIjdVMEsfhJb8mlA9L3x" alt="Seared langoustine with saffron emulsion plated on matte charcoal stoneware at AURELIA" class="absolute inset-0 w-full h-full object-cover object-center" data-stitch-original-src="6ea9575c96b7ebfe===../../images/hero_dish.jpg">
+        <div class="absolute inset-0 bg-gradient-to-r from-charcoal-black/95 via-charcoal-black/70 to-charcoal-black/30"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-charcoal-black via-transparent to-charcoal-black/40"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto w-full px-page-margin pt-section pb-gutter-2xl">
+          <div class="max-w-2xl flex flex-col items-start gap-gutter-lg">
+            <span data-component-id="typography-label" data-component-type="typography" data-component-variant="label" data-design-text-token="label-md" class="font-body text-label-md uppercase text-champagne-gold">CHENNAI • HAUTE CUISINE</span>
+
+            <!-- COMPONENT: typography-display -->
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-warm-ivory text-balance">Where Every Moment Becomes a Masterpiece.</h1>
+
+            <!-- COMPONENT: typography-body -->
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-warm-ivory text-pretty max-w-prose">An artful expression of flavour, crafted with passion.</p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <!-- COMPONENT: button-secondary -->
+              <a href="#menu" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-xl py-gutter-md bg-charcoal-black/60 text-warm-ivory border border-warm-ivory hover:bg-muted-dark-grey focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold rounded-sm uppercase font-body text-label-lg transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">EXPLORE OUR MENU</span>
+              </a>
+
+              <!-- COMPONENT: button-primary -->
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openReservationModal()" class="inline-flex items-center justify-center px-gutter-xl py-gutter-md bg-champagne-gold text-on-champagne-gold hover:bg-champagne-gold-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold rounded-sm uppercase font-body text-label-lg transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">RESERVE A TABLE</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <a href="#introduction" aria-label="Scroll to introduction" class="absolute bottom-gutter-xl left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-gutter-sm text-on-surface-muted hover:text-champagne-gold transition-colors duration-state-change">
+          <span data-design-text-token="label-md" class="font-body text-label-md uppercase">SCROLL</span>
+          <span class="w-px h-8 bg-champagne-gold/70"></span>
+        </a>
+      </section>
+
+      <!-- 2. Introduction Section -->
+      <section id="introduction" class="py-section bg-charcoal-black border-t border-outline-subtle">
+        <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-12 gap-gutter-2xl items-center">
+          <div class="col-span-5 flex flex-col gap-gutter-lg">
+            <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-champagne-gold">THE PHILOSOPHY</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-warm-ivory text-balance">A Celebration of Culinary Art.</h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted text-pretty">
+              At AURELIA, every course begins with rare seasonal harvests, coastal provenance, and patient classical technique. Our kitchen pairs quiet restraint with bold sensory depth, served in an atmosphere of unhurried, memorable hospitality.
+            </p>
+            <div class="pt-gutter-sm">
+              <a href="#our-story" class="inline-flex items-center gap-gutter-sm text-champagne-gold hover:text-warm-ivory transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg uppercase">DISCOVER OUR STORY</span>
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-span-7">
+            <div class="overflow-hidden rounded-sm border border-outline-subtle bg-surface-elevated">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD3dENeBjlBSJM27uizLNTQ-BbQLazvmL6UwgWfzpJ62-B6rgbyhKNwDJff7iYZIgU9oeVHGPu7OlK3KbFn59jLiM1qUGp7t6y8dtmA1NLqz5gRLxWd9XHqUPJR8nnttmioljWOdK4Y6WpGatxhX8Jd-PYPEWu-xBjqpOEHnYOKjGXW-tE24DWzcF9OzYbCkMitPc9vnxXx-FsHD9iMRlM_HIxSw1UTq0fBd7kGmfsWzeCPtIx4-70J8ac" alt="Seasonal black truffle, saffron threads, and heirloom botanicals arranged on dark basalt" class="w-full aspect-[4/3] object-cover transition-transform duration-image-zoom ease-image-zoom hover:scale-105" data-stitch-original-src="4d3b5ce5bec82e4d===../../images/intro_editorial.jpg">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Signature Experience -->
+      <section class="py-section bg-surface-elevated border-t border-outline-subtle">
+        <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-2xl">
+          <div class="flex items-end justify-between gap-gutter-xl border-b border-outline-subtle pb-gutter-xl">
+            <div class="flex flex-col gap-gutter-sm max-w-xl">
+              <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-champagne-gold">THE AURELIA STANDARD</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-warm-ivory text-balance">Signature Experience</h2>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-sm text-pretty">
+              Three pillars guide every evening—from morning market sourcing to the final pour at candlelight.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-gutter-xl items-stretch">
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group bg-charcoal-black border border-outline-subtle rounded-sm overflow-hidden flex flex-col h-full">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-muted-dark-grey">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrALY1t4bpThLyRIt4Qx0UGS5n00ICzs2YWwJinUUoc_bLmg2FU0F9gKP_misEoYIqoD_ZzHakTl2c1wA7mxKKkCxpypXeaJIj0-kjq9nmiwNFEgcvIHNURTF7u9ZFguu3cZA3nMmeLiI8zTJhhSITm5MpQwxl3dxDEiOaiRScmjyckIFS8pae_i1qLGhSLngN789hJAOyyUXJXHyZaGcly0UsF-K-N2lJNuqINTv_y9clMJs1VaU6M_Zb4" alt="Fresh coastal scallops, sea herbs, and citrus caviar on dark stone" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105" data-stitch-original-src="dfe1cb5cf9e167a6===../../images/exp_ingredients.jpg">
+              </div>
+              <div class="p-gutter-xl flex flex-col gap-gutter-sm flex-1">
+                <header>
+                  <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-champagne-gold">01 • PROVENANCE</span>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-warm-ivory mt-gutter-xs">Seasonal Ingredients</h3>
+                </header>
+                <div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+                    Line-caught coastal seafood, heirloom grains, and micro-farm botanicals harvested at peak maturity.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group bg-charcoal-black border border-outline-subtle rounded-sm overflow-hidden flex flex-col h-full">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-muted-dark-grey">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBm_6EBISSUkWejmTs8dtot5pOeGblFBM-lregRAEFvLCSEXMa4kzqvHOVbN3Qu8yTohY7R8Atjuw8269mDVzO3vTWBQGRAZgKpFMCGKfH8KRuV__53C-vDXJq5KSaoaBXEf3_L0NIKhwyCxLUlPXmjBQE-YZCbioTlV0JKdvP6dC4w7HzdUHn0R5PKvEWvHkZkz9xOYAhi9udO52ZBrTzgTQcHL2f6YZPCfVZ7GS79x4t-U_QEYZYy4CGz" alt="Chef pouring glossy jus from a brass saucier onto a sculptural plated dish" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105" data-stitch-original-src="02dfe4af37767cef===../../images/exp_presentation.jpg">
+              </div>
+              <div class="p-gutter-xl flex flex-col gap-gutter-sm flex-1">
+                <header>
+                  <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-champagne-gold">02 • CRAFT</span>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-warm-ivory mt-gutter-xs">Artistic Presentation</h3>
+                </header>
+                <div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+                    Every plate is composed with architectural balance on bespoke stoneware, finished tableside with precision.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group bg-charcoal-black border border-outline-subtle rounded-sm overflow-hidden flex flex-col h-full">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-muted-dark-grey">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA8NIHt-IXQd_ocm6NNamxx1JmrwfZFDmJd75bKnzmkGy5FKCSSIp4R2835bpe8GuzDvBYld9tMoqeTiSnKm02u10Tfl5pqx0IB9r-7leNdoUTDL6ogy367DOYFaL9n5Yc1irIDvVXkR_Cu08sVLjRM6w1y7_z5T5N9i3sIiuEQx1CJyLW7jyrqMvwhqMm3BxKfV-XLC2Ffy0tAdlH7e04R_Nmph4Nt2U8Iq11WXyqpcVBEUQOcy1KXrdA" alt="Sommelier pouring vintage red wine into a crystal glass by candlelight" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105" data-stitch-original-src="a5d15d30826f6f5f===../../images/exp_hospitality.jpg">
+              </div>
+              <div class="p-gutter-xl flex flex-col gap-gutter-sm flex-1">
+                <header>
+                  <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-champagne-gold">03 • WARMTH</span>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-warm-ivory mt-gutter-xs">Exceptional Hospitality</h3>
+                </header>
+                <div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+                    Intuitive, unhurried service and curated cellar pairings tailored seamlessly to your evening.
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Signature Menu -->
+      <section id="menu" class="py-section bg-charcoal-black border-t border-outline-subtle">
+        <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-2xl">
+          <div class="flex flex-col items-center text-center gap-gutter-sm max-w-2xl mx-auto">
+            <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-champagne-gold">AUTUMN / WINTER TASTING</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-warm-ivory text-balance">Signature Menu</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+              A curated selection from our seasonal tasting and à la carte repertoire.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-2xl border-t border-b border-outline-subtle py-gutter-2xl">
+            <!-- Dish 1 -->
+            <article class="group flex gap-gutter-lg items-center">
+              <div class="w-40 shrink-0 aspect-[4/3] overflow-hidden rounded-sm border border-outline-subtle bg-surface-elevated">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCYB1WbsUJN7AmGwaZjLaZW1-rZGtAJt_4YRVaGnvw0N6UUuGF5im8Ejlg7a2wmQEyi6gxmZZs6gAyM14xNnIlpgUlOxoZm3A_xuVB1Zo3hr9sLE9bf-vRx_gNE0PzgiDxj3pHlNAbA2LT3VJhFSQe2eST8x0Nn0IjGITR4d_uUEMTyRcoXI41ecB-q7fhPX3rC59qL7r-CLPtIxHP0hFwK23sspgdUwIm1Z5K7M5P85OgvsgeSRw" alt="Seared Hokkaido Scallop with Kashmiri saffron beurre blanc and caviar" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105" data-stitch-original-src="2bc162914705933d===../../images/menu_scallop.jpg">
+              </div>
+              <div class="flex-1 flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-md border-b border-outline-subtle pb-gutter-xs">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-warm-ivory">Seared Hokkaido Scallop</h3>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-champagne-gold tabular-nums shrink-0">₹2,650</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty pt-gutter-xs">
+                  Hand-dived scallop, Kashmiri saffron beurre blanc, oscietra caviar, and sea fennel crisp.
+                </p>
+              </div>
+            </article>
+
+            <!-- Dish 2 -->
+            <article class="group flex gap-gutter-lg items-center">
+              <div class="w-40 shrink-0 aspect-[4/3] overflow-hidden rounded-sm border border-outline-subtle bg-surface-elevated">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAdLJMEG0coZD7s0hLwxnz3QvzqlPhLUxZq1Ioowc7LNgQiXhBtnE11YQIr9RGRJLgFylfobiK4Umm9UpabSpSrzjD7n3S3OpWozA5WGYR9b0swnL4-7dcXzIsoh7o1Gvj1jA4pD3UxIjR03a_ezhahhqy5v5uzTml5LefL92Tv6S2CLzu7N0hs7tw8EO8CCW4Zq35vU0o_MzqHITXF310gCTS0U4AAQjyba0H898cLKQoi" alt="Charred Malabar Spiced Lamb with black garlic jus and glazed baby carrots" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105" data-stitch-original-src="a8d73d1d20a3a9ec===../../images/menu_lamb.jpg">
+              </div>
+              <div class="flex-1 flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-md border-b border-outline-subtle pb-gutter-xs">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-warm-ivory">Charred Malabar Spiced Lamb</h3>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-champagne-gold tabular-nums shrink-0">₹3,450</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty pt-gutter-xs">
+                  Herb-crusted rack of lamb, smoked black garlic jus, and honey-glazed heirloom carrots.
+                </p>
+              </div>
+            </article>
+
+            <!-- Dish 3 -->
+            <article class="group flex gap-gutter-lg items-center">
+              <div class="w-40 shrink-0 aspect-[4/3] overflow-hidden rounded-sm border border-outline-subtle bg-surface-elevated">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDe1CsMDa80twkzIiwboO4QYRzSoT7jKGI7uuMw-8oeYiEj6DA-aTDJUBGj7T-EmJK4KdOfJdilQw07__29DpaGI8C0Iy1nCuIuvqRtVzQF8w1_htEO_kJIWdomL1QZE83lPQZE_qfJLXMC2UUFMIG5U0A5KMq91Xh7eGh1BP0KPAjnkNw1zptoP0jbFSJ_YTin19v2puC7DNxg-W87yIMYNWzzqvMjxZDZXaEDjr9UI52g0huqpg" alt="Aged Carnaroli Risotto with shaved black Perigord truffle" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105" data-stitch-original-src="f8f2a87ad6440d4d===../../images/menu_risotto.jpg">
+              </div>
+              <div class="flex-1 flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-md border-b border-outline-subtle pb-gutter-xs">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-warm-ivory">Aged Carnaroli &amp; Truffle</h3>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-champagne-gold tabular-nums shrink-0">₹2,900</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty pt-gutter-xs">
+                  24-month aged Acquerello risotto, shaved Périgord black truffle, and aged parmesan lace.
+                </p>
+              </div>
+            </article>
+
+            <!-- Dish 4 -->
+            <article class="group flex gap-gutter-lg items-center">
+              <div class="w-40 shrink-0 aspect-[4/3] overflow-hidden rounded-sm border border-outline-subtle bg-surface-elevated">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDv8SDeDLZE4zoVvzNm0o76XABw4HNlG0_Leee9uY9uf-F6zofpefzGE6inB_oly463yrXlpRDHVBZGbTILe2ijOeRGF4Efi-xamRMEtTPGZuvGKCvCHLqjllYldj1gAbm1ob6kLDgz0OaK2hjlhYQVWyr3wHCN5zVWzbSgXKFg-9fodhR-vMA3n_gKd8u1uMo8DF9dPSOJodlE2UQODJboRdAYnIsmrcVLRHgU5CKbT6AQD_M-4A" alt="Valrhona Noir and Gold Sphere chocolate dessert with hazelnut praline" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105" data-stitch-original-src="67f336f41211c39b===../../images/menu_dessert.jpg">
+              </div>
+              <div class="flex-1 flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-md border-b border-outline-subtle pb-gutter-xs">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-warm-ivory">Valrhona Noir &amp; Gold Sphere</h3>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-champagne-gold tabular-nums shrink-0">₹1,650</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty pt-gutter-xs">
+                  70% dark chocolate dome, 24k gold leaf, roasted Piedmont hazelnut praline, and warm caramel.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <div class="flex justify-center">
+            <!-- COMPONENT: button-with-icon -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openMenuNotice()" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-md bg-transparent text-champagne-gold border border-champagne-gold hover:bg-champagne-gold hover:text-on-champagne-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold rounded-sm uppercase font-body text-label-lg transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">restaurant_menu</span>
+              <span data-design-text-token="label-lg">VIEW FULL MENU</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Our Story -->
+      <section id="our-story" class="py-section bg-surface-elevated border-t border-outline-subtle">
+        <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-12 gap-gutter-2xl items-center">
+          <div class="col-span-7">
+            <div class="overflow-hidden rounded-sm border border-outline-subtle bg-charcoal-black">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCPCi5xkjsyS5QmmOBev2X4vNbZ_-sMq0FVFYgLVeT-Oau16LX-NslQzXWujL4cJCS6_eKLTuMB9uAYezs68qdLywkd022Hrg2F_B4fx_UQna0Iy0SJteNVLozDm3DeOsABH9Vgh5uitBiWrG--unlmOx5qDlKASXzMhluNfLULGFdxgiJTlnBhFg7kSf-N7Z9KtdLnnK7kNS2qddJeX5xNvf_6XwdmcnOR0IdewA0gixsVFMGiMnvP0g" alt="AURELIA luxury dining room interior with dark charcoal walls, brass sconces, and candlelit tables" class="w-full aspect-[16/10] object-cover" data-stitch-original-src="44b6bd2e5b46f99e===../../images/story_interior.jpg">
+            </div>
+          </div>
+
+          <div class="col-span-5 flex flex-col gap-gutter-lg">
+            <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-champagne-gold">OUR STORY</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-warm-ivory text-balance">More Than Dining. An Experience.</h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted text-pretty">
+              Founded in the heart of Chennai, AURELIA was conceived as an intimate sanctuary where modern gastronomy meets timeless architectural calm.
+            </p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+              Every evening unfolds at a deliberate pace—thirty-two seats bathed in warm candlelight, bespoke tableware crafted by local artisans, and a tasting narrative shaped by the rhythm of the seasons.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Gallery (Asymmetric Editorial Photo Grid) -->
+      <section id="gallery" class="py-section bg-charcoal-black border-t border-outline-subtle">
+        <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-2xl">
+          <div class="flex items-end justify-between gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-champagne-gold">ATMOSPHERE &amp; DETAIL</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-warm-ivory text-balance">Inside AURELIA</h2>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-sm text-pretty">
+              Moments from the dining room, the kitchen pass, and the evening table.
+            </p>
+          </div>
+
+          <!-- Asymmetric 12-column editorial grid -->
+          <div class="grid grid-cols-12 gap-gutter-lg items-stretch">
+            <div class="col-span-5 overflow-hidden rounded-sm border border-outline-subtle bg-surface-elevated">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDTv5DYKV1Hc0Mykocoj7l6beJ7YmJCdfSR2FR5BFPsxIe218EbQqtE8y6kVVmG-mZwzsDb1vlBZvwe3B0hIzfdyyv6RVIA5qkfc2V38bs_EXdYohsFm3mx3g5Xjdnl_fS45BtgKPru9f7hiLnDSZld6rZFa8pXIvmHfZK49wwgPc9NDzMURURB2wP66rRetTRkoIKOxnqfamZdgxZL7l62K4Ul4urGUCSA8mjidISDfHuaYy-eT6_8" alt="Candlelit fine-dining table setting with crystal glassware and brushed gold cutlery" class="w-full h-full object-cover aspect-[3/4] transition-transform duration-image-zoom ease-image-zoom hover:scale-105" data-stitch-original-src="953a420886ee4bf5===../../images/gallery_table.jpg">
+            </div>
+
+            <div class="col-span-7 grid grid-cols-12 gap-gutter-lg">
+              <div class="col-span-12 overflow-hidden rounded-sm border border-outline-subtle bg-surface-elevated">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCs-tSBm0KlNXPupJtRXPOHAGx4N5Y9GzESUolwygt48znuSJAeRg8XkILpCmlctYZF57RzElqj3lNMPZ8uluxiRW-Dct2zhT0HHUFUoErGV2JSiXgyhNBuDjCMPGe0suAkS7VVeYtnyCqiPenTc3B1au_kkDvr0g3GczZlwofqedLvXvtfV0fPV8yX3vwdkPnG3QxB-oY8c3dxKUv-z5sbl2AerlccxItnvhRHk4t91urhTORefg" alt="Executive chef plating a dish with precision tweezers under warm pass light" class="w-full aspect-[16/9] object-cover transition-transform duration-image-zoom ease-image-zoom hover:scale-105" data-stitch-original-src="e22e61a8ac345c1c===../../images/gallery_chef.jpg">
+              </div>
+              <div class="col-span-6 overflow-hidden rounded-sm border border-outline-subtle bg-surface-elevated">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBm_6EBISSUkWejmTs8dtot5pOeGblFBM-lregRAEFvLCSEXMa4kzqvHOVbN3Qu8yTohY7R8Atjuw8269mDVzO3vTWBQGRAZgKpFMCGKfH8KRuV__53C-vDXJq5KSaoaBXEf3_L0NIKhwyCxLUlPXmjBQE-YZCbioTlV0JKdvP6dC4w7HzdUHn0R5PKvEWvHkZkz9xOYAhi9udO52ZBrTzgTQcHL2f6YZPCfVZ7GS79x4t-U_QEYZYy4CGz" alt="Tableside jus service from brushed brass saucier" class="w-full aspect-[4/3] object-cover transition-transform duration-image-zoom ease-image-zoom hover:scale-105" data-stitch-original-src="02dfe4af37767cef===../../images/exp_presentation.jpg">
+              </div>
+              <div class="col-span-6 overflow-hidden rounded-sm border border-outline-subtle bg-surface-elevated">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCYB1WbsUJN7AmGwaZjLaZW1-rZGtAJt_4YRVaGnvw0N6UUuGF5im8Ejlg7a2wmQEyi6gxmZZs6gAyM14xNnIlpgUlOxoZm3A_xuVB1Zo3hr9sLE9bf-vRx_gNE0PzgiDxj3pHlNAbA2LT3VJhFSQe2eST8x0Nn0IjGITR4d_uUEMTyRcoXI41ecB-q7fhPX3rC59qL7r-CLPtIxHP0hFwK23sspgdUwIm1Z5K7M5P85OgvsgeSRw" alt="Signature plated Hokkaido scallop dish" class="w-full aspect-[4/3] object-cover transition-transform duration-image-zoom ease-image-zoom hover:scale-105" data-stitch-original-src="2bc162914705933d===../../images/menu_scallop.jpg">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Reservation Section -->
+      <section class="py-section bg-muted-dark-grey border-t border-outline-subtle">
+        <div class="max-w-3xl mx-auto px-page-margin text-center flex flex-col items-center gap-gutter-lg">
+          <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-champagne-gold">EVENING RESERVATIONS</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-warm-ivory text-balance">Your Table Awaits.</h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted text-pretty">
+            We welcome guests for dinner service Tuesday through Sunday. Private dining salon inquiries are accommodated by prior arrangement.
+          </p>
+          <div class="pt-gutter-sm">
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openReservationModal()" class="inline-flex items-center justify-center px-gutter-2xl py-gutter-md bg-champagne-gold text-on-champagne-gold hover:bg-champagne-gold-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold rounded-sm uppercase font-body text-label-lg transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">RESERVE YOUR EXPERIENCE</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 8. Footer -->
+    <footer id="contact" class="bg-charcoal-black border-t border-outline-subtle">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-2xl grid grid-cols-12 gap-gutter-2xl">
+        <div class="col-span-4 flex flex-col gap-gutter-md">
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm tracking-widest text-warm-ivory uppercase">AURELIA</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-champagne-gold">An Artful Dining Experience.</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted max-w-xs text-pretty">
+            Contemporary haute cuisine celebrating seasonal provenance and quiet luxury in Chennai.
+          </p>
+        </div>
+
+        <div class="col-span-3 flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-champagne-gold">LOCATION</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-warm-ivory">[Restaurant Address, Chennai, India]</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">[Restaurant Phone]</p>
+        </div>
+
+        <div class="col-span-3 flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-champagne-gold">OPENING HOURS</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-warm-ivory">Tuesday – Sunday</p>
+          <p data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-muted tabular-nums">6:30 PM – 11:30 PM</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Monday: Closed</p>
+        </div>
+
+        <div class="col-span-2 flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-champagne-gold">FOLLOW</span>
+          <a href="#contact" data-design-text-token="body-sm" class="font-body text-body-sm text-warm-ivory hover:text-champagne-gold transition-colors duration-state-change">Instagram (@aurelia.chennai)</a>
+        </div>
+      </div>
+
+      <div class="border-t border-outline-subtle">
+        <div class="max-w-7xl mx-auto px-page-margin py-gutter-lg flex items-center justify-between">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">© 2026 AURELIA. All rights reserved.</p>
+          <p data-design-text-token="label-md" class="font-body text-label-md uppercase text-on-surface-muted">CHENNAI, INDIA</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Interactive Reservation Modal -->
+  <div id="reservation-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-charcoal-black/85 p-gutter-lg" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-surface-elevated border border-outline-subtle rounded-sm max-w-lg w-full p-gutter-2xl flex flex-col gap-gutter-lg">
+      <div class="flex items-start justify-between gap-gutter-md border-b border-outline-subtle pb-gutter-md">
+        <div>
+          <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-champagne-gold">CONCIERGE</span>
+          <h3 id="modal-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-warm-ivory mt-gutter-xs">Reserve Your Table</h3>
+        </div>
+        <button type="button" onclick="closeReservationModal()" aria-label="Close reservation dialog" class="text-on-surface-muted hover:text-warm-ivory p-gutter-xs">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="reservation-form" onsubmit="submitReservation(event)" class="flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-on-surface-muted">GUESTS</span>
+            <select class="bg-charcoal-black border border-outline-subtle text-warm-ivory font-body text-body-md rounded-sm px-gutter-md py-gutter-sm focus:border-champagne-gold focus:ring-0">
+              <option>2 Guests</option>
+              <option>4 Guests</option>
+              <option>6 Guests</option>
+              <option>Private Salon (8–14)</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-on-surface-muted">SEATING</span>
+            <select class="bg-charcoal-black border border-outline-subtle text-warm-ivory font-body text-body-md rounded-sm px-gutter-md py-gutter-sm focus:border-champagne-gold focus:ring-0">
+              <option>7:00 PM</option>
+              <option>8:00 PM</option>
+              <option>9:00 PM</option>
+            </select>
+          </label>
+        </div>
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-body text-label-md uppercase text-on-surface-muted">FULL NAME</span>
+          <input type="text" required placeholder="Ananya Krishnan" class="bg-charcoal-black border border-outline-subtle text-warm-ivory font-body text-body-md rounded-sm px-gutter-md py-gutter-sm focus:border-champagne-gold focus:ring-0">
+        </label>
+        <button type="submit" class="mt-gutter-sm w-full py-gutter-md bg-champagne-gold text-on-champagne-gold hover:bg-champagne-gold-hover rounded-sm uppercase font-body text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">CONFIRM REQUEST</span>
+        </button>
+      </form>
+
+      <div id="reservation-confirmed" hidden class="flex flex-col gap-gutter-md py-gutter-md">
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-warm-ivory">Thank you. Our maître d&#39; will confirm your evening seating shortly.</p>
+        <button type="button" onclick="closeReservationModal()" class="self-start px-gutter-lg py-gutter-sm border border-champagne-gold text-champagne-gold rounded-sm uppercase font-body text-label-lg">
+          <span data-design-text-token="label-lg">DONE</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openReservationModal() {
+      document.getElementById('reservation-form').hidden = false;
+      document.getElementById('reservation-confirmed').hidden = true;
+      document.getElementById('reservation-modal').hidden = false;
+    }
+    function closeReservationModal() {
+      document.getElementById('reservation-modal').hidden = true;
+    }
+    function submitReservation(e) {
+      e.preventDefault();
+      document.getElementById('reservation-form').hidden = true;
+      document.getElementById('reservation-confirmed').hidden = false;
+    }
+    function openMenuNotice() {
+      const menuSection = document.getElementById('menu');
+      menuSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+
+
+</body></html>
